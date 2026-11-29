@@ -402,6 +402,13 @@ def write_csv(path: Path, rows: list[dict]) -> None:
             })
 
 
+def json_num(value: Optional[float], nd: int) -> Optional[float]:
+    """Round like the CSV so latest.json is stable across no-op reruns."""
+    if value is None:
+        return None
+    return round(float(value), nd)
+
+
 def write_latest_json(path: Path, rows: list[dict], gaps: list[str]) -> None:
     if not rows:
         payload = {"updated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "rows": []}
@@ -409,8 +416,6 @@ def write_latest_json(path: Path, rows: list[dict], gaps: list[str]) -> None:
         return
     latest_date = max(r["date"] for r in rows)
     latest = [r for r in rows if r["date"] == latest_date]
-    def num(v):
-        return None if v is None else v
     payload = {
         "updated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "asof_date": latest_date.isoformat(),
@@ -422,13 +427,13 @@ def write_latest_json(path: Path, rows: list[dict], gaps: list[str]) -> None:
                 "date": r["date"].isoformat(),
                 "ticker": r["ticker"],
                 "name": r["name"],
-                "shares": num(r.get("shares")),
-                "nav": num(r.get("nav")),
-                "aum_usd": num(r.get("aum_usd")),
-                "close": num(r.get("close")),
-                "delta_shares": num(r.get("delta_shares")),
-                "flow_usd": num(r.get("flow_usd")),
-                "flow_pct_aum": num(r.get("flow_pct_aum")),
+                "shares": json_num(r.get("shares"), 4),
+                "nav": json_num(r.get("nav"), 6),
+                "aum_usd": json_num(r.get("aum_usd"), 2),
+                "close": json_num(r.get("close"), 4),
+                "delta_shares": json_num(r.get("delta_shares"), 4),
+                "flow_usd": json_num(r.get("flow_usd"), 2),
+                "flow_pct_aum": json_num(r.get("flow_pct_aum"), 6),
                 "source": r.get("source"),
                 "note": r.get("note") or "",
             }

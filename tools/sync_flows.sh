@@ -66,6 +66,31 @@ if git diff --cached --quiet -- data/flows/; then
   exit 0
 fi
 
+# A rerun always refreshes updated_at_utc. Do not push a commit for that alone.
+if python3 - "$ROOT" <<'PY'
+import re, subprocess, sys
+root = sys.argv[1]
+diff = subprocess.check_output(["git", "diff", "--cached", "-U0", "--", "data/flows/"], cwd=root, text=True)
+material = False
+for line in diff.splitlines():
+    if line.startswith(("diff ", "index ", "--- ", "+++ ", "@@", " ")) or not line:
+        continue
+    if line.startswith(("+", "-")) and re.search(r'"updated_at_utc"', line):
+        continue
+    if line.startswith(("+", "-")):
+        material = True
+        break
+sys.exit(0 if material else 1)
+PY
+then
+  :
+else
+  echo "sync_flows: only updated_at_utc changed; not committing"
+  git restore --staged -- data/flows/
+  git restore -- data/flows/
+  exit 0
+fi
+
 asof=""
 if [[ -f data/flows/latest.json ]]; then
   asof="$(python3 -c "import json; print(json.load(open('data/flows/latest.json')).get('asof_date') or '')" 2>/dev/null || true)"
@@ -81,7 +106,8 @@ if [[ "$DRY_RUN" -eq 1 ]]; then
   echo "  $message"
   git diff --cached --stat -- data/flows/
   git restore --staged -- data/flows/
-  echo "sync_flows: dry-run complete (not committed, not pushed)"
+  git restore -- data/flows/
+  echo "sync_flows: dry-run complete (not committed, not pushed; work tree restored)"
   exit 0
 fi
 
