@@ -492,7 +492,7 @@
     document.dispatchEvent(new CustomEvent("mts-merk", { detail: { ticker, on } }));
   }, true);
 
-  const PAGES = ["index.html", "rad.html", "saison.html", "vergleich.html", "scanner.html", "topflop.html", "earnings.html"];
+  const PAGES = ["index.html", "rad.html", "saison.html", "flows.html", "vergleich.html", "scanner.html", "topflop.html", "earnings.html", "krypto.html"];
 
   function pageFile() {
     const name = location.pathname.split("/").pop();
@@ -574,7 +574,7 @@
 
   function blockedSwipeTarget(node) {
     if (!node || !node.closest) return true;
-    if (node.closest(".ix-scroll, .market-row, .filter-sheet, .tabs, .suggest, .range-fields, svg, canvas, input, textarea, select")) return true;
+    if (node.closest(".ix-scroll, .market-row, .filter-sheet, .tabs, .suggest, .range-fields, .flow-bars, .matrix, .crypto-scroll, svg, canvas, input, textarea, select")) return true;
     const modal = document.getElementById("chart-modal");
     if (modal && !modal.hidden && modal.contains(node)) return true;
     let el = node;

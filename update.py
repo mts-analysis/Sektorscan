@@ -493,6 +493,12 @@ def main() -> int:
             print("warn: Aktien-Update unvollständig, Sektor-Datei bleibt gültig.", file=sys.stderr)
     except Exception as e:  # noqa: BLE001
         print(f"Aktien-Update fehlgeschlagen: {e!r}", file=sys.stderr)
+    try:
+        from crypto_data import update_crypto
+        crypto = update_crypto()
+        print(f"Krypto geschrieben: Stichtag {crypto.get('asof_date')}")
+    except Exception as e:  # noqa: BLE001
+        print(f"Krypto-Update fehlgeschlagen: {e!r}", file=sys.stderr)
     return 0
 
 

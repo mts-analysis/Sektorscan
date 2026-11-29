@@ -18,6 +18,9 @@ script can fall back to headless Chrome if google-chrome is installed.
 Stdlib only. Writes:
   data/flows/sector_etf_flows.csv   (append-only by date+ticker)
   data/flows/latest.json            (most recent official as-of date)
+  data/flows/crypto_etf_flows.csv   (IBIT, ETHA from iShares holdings)
+  data/flows/crypto_etf_latest.json
+
 
 Default: if the CSV is empty, backfill the last 60 trading days so weekly and
 4-week totals are available immediately; later runs only append new dates.
@@ -48,6 +51,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "data" / "flows"
 CSV_PATH = OUT_DIR / "sector_etf_flows.csv"
 JSON_PATH = OUT_DIR / "latest.json"
+CRYPTO_CSV_PATH = OUT_DIR / "crypto_etf_flows.csv"
+CRYPTO_JSON_PATH = OUT_DIR / "crypto_etf_latest.json"
 CACHE_DIR = ROOT / "tools" / ".cache" / "ssga"
 
 SSGA_URL = "https://www.ssga.com/library-content/products/fund-data/etfs/us/navhist-us-en-{ticker}.xlsx"
@@ -543,6 +548,144 @@ def collect(days: Optional[int], full: bool, force_download: bool) -> tuple[list
     return merged, gaps
 
 
+
+CRYPTO_ETFS = [
+    ("IBIT", "iShares Bitcoin Trust", "https://www.ishares.com/us/products/333011/ibit/latest-holdings.csv"),
+    ("ETHA", "iShares Ethereum Trust", "https://www.ishares.com/us/products/337614/etha/latest-holdings.csv"),
+]
+HOLDINGS_DATE_RE = re.compile(
+    r'Fund Holdings as of,"?([A-Za-z]{3} \d{1,2}, \d{4})"?',
+    re.IGNORECASE,
+)
+SHARES_RE = re.compile(r'Shares Outstanding,"?([0-9,]+(?:\.[0-9]+)?)"?', re.IGNORECASE)
+VALUE_RE = re.compile(r'"?([0-9,]+(?:\.[0-9]+)?)"?')
+
+
+def parse_mdy(text: str) -> Optional[date]:
+    try:
+        return datetime.strptime(text.strip(), "%b %d, %Y").date()
+    except ValueError:
+        return None
+
+
+def parse_ishares_holdings(raw: str) -> dict:
+    """Parse the official iShares latest-holdings CSV header + rows."""
+    asof = None
+    shares = None
+    m = HOLDINGS_DATE_RE.search(raw)
+    if m:
+        asof = parse_mdy(m.group(1))
+    m = SHARES_RE.search(raw)
+    if m:
+        shares = parse_number(m.group(1))
+    aum = 0.0
+    aum_found = False
+    # Body rows look like: "BTC","BITCOIN",...,"44,259,570,649.28",...
+    in_body = False
+    for line in raw.splitlines():
+        if line.startswith("Ticker,"):
+            in_body = True
+            continue
+        if not in_body or not line or line.startswith('"The content') or line.startswith("CAREFULLY"):
+            if in_body and line.startswith('"The content'):
+                break
+            continue
+        # Market Value is the 5th column (index 4)
+        cols = []
+        cur = ""
+        in_q = False
+        for ch in line:
+            if ch == '"':
+                in_q = not in_q
+                continue
+            if ch == "," and not in_q:
+                cols.append(cur)
+                cur = ""
+            else:
+                cur += ch
+        cols.append(cur)
+        if len(cols) >= 5:
+            val = parse_number(cols[4])
+            if val is not None:
+                aum += val
+                aum_found = True
+    if asof is None or shares is None:
+        raise RuntimeError("iShares holdings CSV missing date or shares outstanding")
+    nav = (aum / shares) if (aum_found and shares) else None
+    return {"date": asof, "shares": shares, "aum": aum if aum_found else None, "nav": nav}
+
+
+def fetch_ishares(url: str) -> str:
+    # asOf and a cache-buster: the bare URL can be served stale by a CDN.
+    bust = f"{url}?asOf={date.today().strftime('%Y%m%d')}&_t={int(time.time())}"
+    raw = http_get(bust).decode("utf-8", "replace")
+    if "Shares Outstanding" not in raw:
+        raw = http_get(url).decode("utf-8", "replace")
+    if "Shares Outstanding" not in raw:
+        raise RuntimeError("iShares holdings response had no shares outstanding")
+    return raw
+
+
+def collect_crypto_etfs() -> tuple[list[dict], list[str]]:
+    existing = load_csv(CRYPTO_CSV_PATH)
+    by_key = {(r["date"], r["ticker"]): r for r in existing}
+    gaps: list[str] = []
+    for ticker, name, url in CRYPTO_ETFS:
+        try:
+            log(f"iShares holdings {ticker}…")
+            parsed = parse_ishares_holdings(fetch_ishares(url))
+            close = None
+            close_src = ""
+            try:
+                closes, src = fetch_closes(ticker)
+                close = closes.get(parsed["date"])
+                close_src = src
+            except Exception as exc:  # noqa: BLE001
+                gaps.append(f"{ticker}: no Yahoo close ({exc})")
+            nav = parsed["nav"]
+            if nav is None and close is not None:
+                nav = close
+            # previous official row for this ticker, for the flow
+            prev = None
+            earlier = [r for r in by_key.values() if r["ticker"] == ticker and r["date"] < parsed["date"]]
+            if earlier:
+                prev = max(earlier, key=lambda r: r["date"])
+            delta = flow = flow_pct = None
+            note = ""
+            if prev is not None and prev.get("shares") and nav:
+                if looks_like_split({"shares": prev["shares"], "nav": prev.get("nav") or nav}, {"shares": parsed["shares"], "nav": nav}):
+                    note = "split"
+                else:
+                    delta = parsed["shares"] - prev["shares"]
+                    flow = delta * nav
+                    aum = parsed["aum"] or (parsed["shares"] * nav)
+                    if aum:
+                        flow_pct = 100.0 * flow / aum
+            elif prev is None:
+                note = "first snapshot, no flow yet"
+            source = "ishares-holdings"
+            if close is not None:
+                source = f"ishares-holdings+{close_src}-close"
+            by_key[(parsed["date"], ticker)] = {
+                "date": parsed["date"],
+                "ticker": ticker,
+                "name": name,
+                "shares": parsed["shares"],
+                "nav": nav,
+                "aum_usd": parsed["aum"],
+                "close": close,
+                "delta_shares": delta,
+                "flow_usd": flow,
+                "flow_pct_aum": flow_pct,
+                "source": source,
+                "note": note,
+            }
+        except Exception as exc:  # noqa: BLE001
+            log(f"{ticker} holdings failed: {exc}")
+            gaps.append(f"{ticker}: {exc}")
+    return list(by_key.values()), gaps
+
+
 def main(argv: Optional[list[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--days", type=int, default=None, help="Keep only the last N official trading days (default 60 on first run)")
@@ -563,6 +706,22 @@ def main(argv: Optional[list[str]] = None) -> int:
         print("Gaps:")
         for g in gaps:
             print(f"  - {g}")
+    try:
+        crypto_rows, crypto_gaps = collect_crypto_etfs()
+        if crypto_rows:
+            write_csv(CRYPTO_CSV_PATH, crypto_rows)
+            write_latest_json(CRYPTO_JSON_PATH, crypto_rows, crypto_gaps)
+            casof = max(r["date"] for r in crypto_rows)
+            print("\nKrypto-ETF-Flüsse")
+            print_table(crypto_rows, casof)
+            print(f"Wrote {CRYPTO_CSV_PATH.relative_to(ROOT)} ({len(crypto_rows)} rows)")
+        if crypto_gaps:
+            print("Krypto-ETF gaps:")
+            for g in crypto_gaps:
+                print(f"  - {g}")
+    except Exception as exc:  # noqa: BLE001
+        log(f"Krypto-ETF collect failed: {exc}")
+        print(f"Krypto-ETF-Sammler fehlgeschlagen: {exc}")
     return 0
 
 

@@ -1652,3 +1652,184 @@ body:has(.page.is-chart) {
   height: 100%;
 }
 .page.is-chart .chart-legal { flex: 0 0 auto; margin: 6px 0 0; }
+
+/* Flüsse and Krypto (MDA-24 part 2) */
+.source-note {
+  margin: 14px 0 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.flow-tools { margin-bottom: 8px; }
+.flow-card, .matrix-card, .crypto-card, .risk-card { margin-bottom: 12px; }
+.flow-row { margin: 0 0 10px; }
+.flow-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 6px 10px;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+.flow-name { font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flow-ticker { color: var(--sub); font-size: 0.72rem; font-weight: 700; }
+.flow-val { font-weight: 800; font-variant-numeric: tabular-nums; }
+.flow-val.is-in { color: var(--up); }
+.flow-val.is-out { color: var(--down); }
+.flow-track {
+  position: relative;
+  height: 10px;
+  background: var(--track);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.flow-zero {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 2px;
+  height: 14px;
+  background: var(--fg);
+  opacity: 0.55;
+  transform: translateX(-50%);
+}
+.flow-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 99px;
+}
+.flow-fill.is-in { background: var(--up); }
+.flow-fill.is-out { background: var(--down); }
+.matrix { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: stretch; }
+.matrix-axis-y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--sub);
+  letter-spacing: 0.04em;
+}
+.matrix-axis-x {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0 0 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--sub);
+  letter-spacing: 0.04em;
+}
+.matrix-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.matrix-cell {
+  background: color-mix(in srgb, var(--bg1) 55%, var(--card));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  min-height: 7.5rem;
+}
+.matrix-cell h3 {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.matrix-hint { margin: 2px 0 8px; font-size: 0.68rem; color: var(--muted); }
+.matrix-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.matrix-chip {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  border-radius: 10px;
+  padding: 0.28rem 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--chip);
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+.matrix-chip strong { font-weight: 800; }
+.matrix-chip.up-in { border-color: color-mix(in srgb, var(--up) 55%, var(--line)); }
+.matrix-chip.up-out { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
+.matrix-chip.down-in { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
+.matrix-chip.down-out { border-color: color-mix(in srgb, var(--down) 55%, var(--line)); }
+.matrix-empty { color: var(--muted); font-size: 0.72rem; font-weight: 600; }
+.crypto-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table.crypto-table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 32rem;
+  font-size: 0.78rem;
+}
+table.crypto-table th, table.crypto-table td {
+  padding: 0.45rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+table.crypto-table .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+table.crypto-table thead th { color: var(--sub); font-size: 0.68rem; font-weight: 800; }
+table.crypto-table .muted { color: var(--sub); font-weight: 700; font-size: 0.7rem; }
+.is-up { color: var(--up); }
+.is-down { color: var(--down); }
+.etf-flow-grid { display: grid; gap: 10px; }
+@media (min-width: 640px) {
+  .etf-flow-grid { grid-template-columns: 1fr 1fr; }
+}
+.etf-flow-item {
+  background: color-mix(in srgb, var(--bg1) 55%, var(--card));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.etf-flow-item h3 { margin: 0 0 2px; font-size: 0.9rem; }
+.etf-shares { margin: 4px 0; font-weight: 700; }
+.krypto-layout { display: grid; gap: 12px; }
+@media (orientation: landscape) and (min-width: 900px) {
+  .krypto-layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.9fr);
+    align-items: start;
+  }
+  .page:has(.flow-card),
+  .page:has(.krypto-layout) { max-width: 1180px; }
+  .flow-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+  }
+}
+
+@media (max-width: 899px) {
+  .matrix { grid-template-columns: 1fr; }
+  .matrix-axis-y { display: none; }
+  .matrix-card { margin-bottom: 28px; }
+  .flow-row { margin: 0 0 5px; }
+  .flow-track { height: 8px; }
+  .flow-zero { height: 12px; top: -2px; }
+  .matrix-cell { min-height: 0; padding: 8px; }
+  .matrix-hint { margin: 0 0 6px; }
+  table.crypto-table th, table.crypto-table td { padding: 0.32rem 0.35rem; }
+}
+.page.has-dots:has(.flow-board),
+.page.has-dots:has(.krypto-layout) {
+  padding-bottom: calc(var(--tab-h) + 48px + var(--safe-b));
+}
+.krypto-side { min-width: 0; }
+.krypto-side table.crypto-table { min-width: 28rem; font-size: 0.72rem; }
+.krypto-side table.crypto-table th,
+.krypto-side table.crypto-table td { padding: 0.35rem 0.3rem; white-space: nowrap; }
+@media (orientation: landscape) and (min-width: 900px) {
+  .krypto-side {
+    max-height: calc(100dvh - var(--tab-h) - 150px);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 8px;
+  }
+}
+.source-note { padding-bottom: 8px; }

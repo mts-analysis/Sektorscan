@@ -1,0 +1,3 @@
+date,ticker,name,shares,nav,aum_usd,close,delta_shares,flow_usd,flow_pct_aum,source,note
+2026-11-27,ETHA,iShares Ethereum Trust,112333284,37.239143,4183195253.59,37.76,,,,ishares-holdings+yahoo-close,"first snapshot, no flow yet"
+2026-11-27,IBIT,iShares Bitcoin Trust,1314840000,33.661616,44259639482.15,33.86,,,,ishares-holdings+yahoo-close,"first snapshot, no flow yet"
