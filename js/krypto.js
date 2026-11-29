@@ -53,16 +53,49 @@
     return Math.max(lo, Math.min(hi, x));
   }
 
+  // Tickers in data/stocks.json use aktie.html; others open TradingView on chart.html.
+  const STOCK_PAGE = new Set(["COIN", "MSTR"]);
+  const CHART_SYM = {
+    BTC: "BINANCE:BTCUSDT",
+    ETH: "BINANCE:ETHUSDT",
+    SOL: "BINANCE:SOLUSDT",
+    XRP: "BINANCE:XRPUSDT",
+    BNB: "BINANCE:BNBUSDT",
+    DOGE: "BINANCE:DOGEUSDT",
+    ADA: "BINANCE:ADAUSDT",
+    AVAX: "BINANCE:AVAXUSDT",
+    LINK: "BINANCE:LINKUSDT",
+    TRX: "BINANCE:TRXUSDT",
+    MARA: "NASDAQ:MARA",
+    RIOT: "NASDAQ:RIOT",
+  };
+
+  function rowHref(row) {
+    const id = row.id || row.ticker;
+    if (!id) return null;
+    if (STOCK_PAGE.has(id)) return `aktie.html?t=${encodeURIComponent(id)}`;
+    const sym = CHART_SYM[id];
+    if (!sym) return null;
+    return `chart.html?sym=${encodeURIComponent(sym)}&t=${encodeURIComponent(id)}&back=krypto.html`;
+  }
+
   function tableHtml(title, rows, kicker) {
-    const body = rows.map((r) => `
-      <tr>
-        <th scope="row"><strong>${escapeHtml(r.name)}</strong> <span class="muted">${escapeHtml(r.id || r.ticker)}</span></th>
+    const body = rows.map((r) => {
+      const href = rowHref(r);
+      const name = `<strong>${escapeHtml(r.name)}</strong> <span class="muted">${escapeHtml(r.id || r.ticker)}</span>`;
+      const label = href
+        ? `<a class="crypto-row-link" href="${escapeHtml(href)}">${name}<span class="row-go" aria-hidden="true">›</span></a>`
+        : name;
+      return `
+      <tr class="${href ? "is-link" : ""}">
+        <th scope="row">${label}</th>
         <td class="num">${moneyPx(r.price)}</td>
         <td class="num">${chg(r.d1)}</td>
         <td class="num">${chg(r.w1)}</td>
         <td class="num">${chg(r.m1)}</td>
         <td class="num">${chg(r.ytd)}</td>
-      </tr>`).join("");
+      </tr>`;
+    }).join("");
     return `<section class="card crypto-card">
       <p class="kicker">${escapeHtml(kicker || title)}</p>
       <div class="crypto-scroll">

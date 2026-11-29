@@ -1,5 +1,5 @@
 /* HTML, CSS and JS are cache-first. Quote and history JSON stay network-only. */
-const SHELL = "mts-shell-14";
+const SHELL = "mts-shell-15";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

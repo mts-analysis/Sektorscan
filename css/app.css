@@ -1884,3 +1884,30 @@ table.crypto-table .muted { color: var(--sub); font-weight: 700; font-size: 0.7r
   font-weight: 700;
   line-height: 1.35;
 }
+
+table.crypto-table tbody tr.is-link { position: relative; cursor: pointer; }
+table.crypto-table tbody tr.is-link:hover th,
+table.crypto-table tbody tr.is-link:hover td,
+table.crypto-table tbody tr.is-link:focus-within th,
+table.crypto-table tbody tr.is-link:focus-within td {
+  background: color-mix(in srgb, var(--fg) 7%, var(--card));
+}
+.crypto-row-link {
+  color: inherit;
+  text-decoration: none;
+  display: inline;
+}
+.crypto-row-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.row-go {
+  display: inline-block;
+  margin-left: 0.3em;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 0.95em;
+  line-height: 1;
+}

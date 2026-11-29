@@ -4,7 +4,9 @@
   const sym = (params.get("sym") || params.get("symbol") || "").trim();
   const ticker = (params.get("t") || "").trim();
   const fallback = "https://www.tradingview.com/chart/?symbol=" + encodeURIComponent(sym || ticker);
-  const backTo = ticker ? "aktie.html?t=" + encodeURIComponent(ticker) : "scanner.html";
+  const backParam = (params.get("back") || "").trim();
+  const backSafe = /^[a-z0-9][a-z0-9_-]*\.html$/i.test(backParam) ? backParam : "";
+  const backTo = backSafe || (ticker ? "aktie.html?t=" + encodeURIComponent(ticker) : "scanner.html");
 
   const title = document.getElementById("chart-title");
   const sub = document.getElementById("chart-sym");
