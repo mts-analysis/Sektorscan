@@ -54,6 +54,16 @@
   --tab-h: 64px;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  /* Extra top space for Safari's overlay address pill (iPad/iPhone, not a safe-area). */
+  --chrome-t: 0px;
+  --pad-t: calc(12px + max(var(--safe-t), var(--chrome-t)));
+  --pad-x: calc(var(--pad) + var(--safe-l));
+  --pad-xr: calc(var(--pad) + var(--safe-r));
+}
+html.has-safari-chrome {
+  --chrome-t: 54px;
 }
 :root[data-theme="light"] {
   --bg1: #f3f5f7;
@@ -77,6 +87,8 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
   background: radial-gradient(1200px 600px at 15% 0%, rgba(128, 240, 0, 0.07), transparent 55%),
               radial-gradient(900px 500px at 90% 50%, rgba(80, 140, 160, 0.06), transparent 50%),
               linear-gradient(180deg, var(--bg1), var(--bg2));
@@ -88,12 +100,18 @@ html, body {
 body { padding: 0; }
 
 .page {
-  max-width: 900px;
+  max-width: min(900px, 100%);
+  width: 100%;
   margin: 0 auto;
   min-height: 100dvh;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: calc(12px + var(--safe-t)) var(--pad) calc(var(--tab-h) + 10px + var(--safe-b));
+  padding: var(--pad-t) var(--pad-xr) calc(var(--tab-h) + 10px + var(--safe-b)) var(--pad-x);
+}
+.main, .card, .krypto-layout, .krypto-side, .flow-board, .flow-card, .matrix-card {
+  min-width: 0;
+  max-width: 100%;
 }
 .main { flex: 1 1 auto; }
 
@@ -387,14 +405,18 @@ body { padding: 0; }
   bottom: 0;
   display: flex;
   overflow-x: auto;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   height: calc(var(--tab-h) + var(--safe-b));
-  padding-bottom: var(--safe-b);
+  padding: 0 var(--safe-r) var(--safe-b) var(--safe-l);
   background: color-mix(in srgb, var(--bg1) 88%, black);
   border-top: 1px solid var(--line);
   backdrop-filter: blur(12px);
-  max-width: 900px;
+  max-width: min(900px, 100%);
+  width: 100%;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 /* when the page is centered on a wide screen, keep the tab bar aligned */
 @media (min-width: 901px) {
@@ -404,6 +426,13 @@ body { padding: 0; }
     width: min(900px, 100%);
     max-width: none;
     transform: translateX(-50%);
+  }
+}
+/* iPad and up: all 9 tabs visible, no page-level shift. iPhone keeps a swipeable bar. */
+@media (min-width: 768px) {
+  .tab {
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 .tab {
@@ -434,7 +463,7 @@ body { padding: 0; }
 
 /* Landscape iPad: hero + grid side by side so it fits the shorter viewport */
 @media (orientation: landscape) and (min-width: 900px) {
-  .page { max-width: 1180px; padding-bottom: calc(var(--tab-h) + 10px + var(--safe-b)); }
+  .page { max-width: min(1180px, 100%); padding-bottom: calc(var(--tab-h) + 10px + var(--safe-b)); }
   .tabs {
     width: min(1180px, 100%);
     max-width: none;
@@ -625,7 +654,7 @@ a.chip { text-decoration: none; display: inline-block; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
   overflow: hidden;
 }
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; min-width: 0; max-width: 100%; }
 .grid-table {
   width: 100%;
   border-collapse: collapse;
@@ -835,7 +864,7 @@ a.chip { text-decoration: none; display: inline-block; }
   .handle { display: none; }
   .stand { font-size: 0.64rem; padding: 0.28rem 0.5rem; }
   .mkt { font-size: 0.62rem; padding: 0.14rem 0.42rem; }
-  .page { padding-top: calc(8px + var(--safe-t)); }
+  .page { --pad-t: calc(8px + max(var(--safe-t), var(--chrome-t))); }
   .page.is-scanner .app-footer { margin: 2px 0 0; }
   .page.is-scanner .app-footer p { font-size: 0.68rem; }
   .page.is-scanner .search { padding: 0.45rem 0.85rem; }
@@ -939,7 +968,7 @@ a.chip { text-decoration: none; display: inline-block; }
   .page.is-scanner {
     --scan-row: 48px;
     max-width: none;
-    padding-top: calc(6px + var(--safe-t));
+    padding-top: calc(8px + max(var(--safe-t), var(--chrome-t)));
     padding-bottom: calc(var(--tab-h) + 4px + var(--safe-b));
   }
   .page.is-scanner .tabs {
@@ -1207,14 +1236,15 @@ a.tile, a.card { display: block; color: inherit; text-decoration: none; }
   line-height: 1;
 }
 @media (display-mode: standalone) {
-  .page { padding-top: calc(10px + var(--safe-t)); }
+  :root, html.has-safari-chrome { --chrome-t: 0px; }
+  .page { --pad-t: calc(10px + var(--safe-t)); }
 }
 .wheel { width: min(100%, 640px); height: auto; aspect-ratio: 1; display: block; margin: 8px auto 12px; touch-action: manipulation; }
 .rad-legend { display: flex; flex-wrap: wrap; gap: 10px 14px; font-size: 0.75rem; font-weight: 700; margin-bottom: 8px; }
 .rad-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; text-decoration: none; color: inherit; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .rad-dot { width: 12px; height: 12px; border-radius: 50%; }
 .season-hint { color: var(--muted); font-size: 0.72rem; font-weight: 600; }
-.season-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; }
+.season-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 0 16px; min-width: 0; max-width: 100%; }
 table.season { border-collapse: collapse; font-size: 0.68rem; min-width: 720px; }
 table.season th, table.season td { padding: 4px 6px; text-align: right; white-space: nowrap; }
 table.season th:first-child { text-align: left; position: sticky; left: 0; background: var(--bg1); }
@@ -1622,7 +1652,7 @@ body:has(.page.is-chart) {
   max-width: none;
   height: 100dvh;
   overflow: hidden;
-  padding: calc(8px + var(--safe-t)) var(--pad) calc(8px + var(--safe-b));
+  padding: calc(8px + max(var(--safe-t), var(--chrome-t))) calc(var(--pad) + var(--safe-r)) calc(8px + var(--safe-b)) calc(var(--pad) + var(--safe-l));
   background: #15171a;
   color: #eceff1;
 }
@@ -1701,32 +1731,29 @@ body:has(.page.is-chart) {
 }
 .flow-fill.is-in { background: var(--up); }
 .flow-fill.is-out { background: var(--down); }
-.matrix { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: stretch; }
-.matrix-axis-y {
+.matrix {
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: var(--sub);
-  letter-spacing: 0.04em;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
 }
 .matrix-axis-x {
-  grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin: 0 0 6px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
   font-size: 0.68rem;
   font-weight: 800;
   color: var(--sub);
   letter-spacing: 0.04em;
+  text-align: center;
 }
 .matrix-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px;
+  min-width: 0;
 }
 .matrix-cell {
   background: color-mix(in srgb, var(--bg1) 55%, var(--card));
@@ -1734,6 +1761,7 @@ body:has(.page.is-chart) {
   border-radius: 12px;
   padding: 10px;
   min-height: 7.5rem;
+  min-width: 0;
 }
 .matrix-cell h3 {
   margin: 0;
@@ -1760,19 +1788,35 @@ body:has(.page.is-chart) {
 .matrix-chip.down-in { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
 .matrix-chip.down-out { border-color: color-mix(in srgb, var(--down) 55%, var(--line)); }
 .matrix-empty { color: var(--muted); font-size: 0.72rem; font-weight: 600; }
-.crypto-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.crypto-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  min-width: 0;
+  max-width: 100%;
+}
 table.crypto-table {
   border-collapse: collapse;
   width: 100%;
-  min-width: 32rem;
+  min-width: 0;
   font-size: 0.78rem;
 }
 table.crypto-table th, table.crypto-table td {
-  padding: 0.45rem 0.4rem;
+  padding: 0.4rem 0.28rem;
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
-table.crypto-table .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+table.crypto-table th:first-child,
+table.crypto-table td:first-child,
+table.crypto-table tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--card);
+  padding-right: 0.7rem;
+  white-space: nowrap;
+}
+table.crypto-table .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
 table.crypto-table thead th { color: var(--sub); font-size: 0.68rem; font-weight: 800; }
 table.crypto-table .muted { color: var(--sub); font-weight: 700; font-size: 0.7rem; }
 .is-up { color: var(--up); }
@@ -1792,11 +1836,11 @@ table.crypto-table .muted { color: var(--sub); font-weight: 700; font-size: 0.7r
 .krypto-layout { display: grid; gap: 12px; }
 @media (orientation: landscape) and (min-width: 900px) {
   .krypto-layout {
-    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.9fr);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: start;
   }
   .page:has(.flow-card),
-  .page:has(.krypto-layout) { max-width: 1180px; }
+  .page:has(.krypto-layout) { max-width: min(1180px, 100%); }
   .flow-board {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1806,8 +1850,6 @@ table.crypto-table .muted { color: var(--sub); font-weight: 700; font-size: 0.7r
 }
 
 @media (max-width: 899px) {
-  .matrix { grid-template-columns: 1fr; }
-  .matrix-axis-y { display: none; }
   .matrix-card { margin-bottom: 28px; }
   .flow-row { margin: 0 0 5px; }
   .flow-track { height: 8px; }
@@ -1820,16 +1862,25 @@ table.crypto-table .muted { color: var(--sub); font-weight: 700; font-size: 0.7r
 .page.has-dots:has(.krypto-layout) {
   padding-bottom: calc(var(--tab-h) + 48px + var(--safe-b));
 }
-.krypto-side { min-width: 0; }
-.krypto-side table.crypto-table { min-width: 28rem; font-size: 0.72rem; }
+.krypto-side { min-width: 0; max-width: 100%; }
+.krypto-side table.crypto-table { min-width: 0; font-size: 0.64rem; }
 .krypto-side table.crypto-table th,
-.krypto-side table.crypto-table td { padding: 0.35rem 0.3rem; white-space: nowrap; }
-@media (orientation: landscape) and (min-width: 900px) {
-  .krypto-side {
-    max-height: calc(100dvh - var(--tab-h) - 150px);
-    overflow: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 8px;
-  }
+.krypto-side table.crypto-table td { padding: 0.28rem 0.14rem; }
+.krypto-side table.crypto-table .num { white-space: nowrap; }
+.source-note { padding-bottom: 8px; max-width: 100%; }
+@media (orientation: landscape) and (max-height: 820px) {
+  .krypto-side .gauge { max-width: 230px; }
+  .risk-card .baro-score { font-size: 2.2rem; }
 }
-.source-note { padding-bottom: 8px; }
+
+.scope-banner {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, var(--line));
+  background: color-mix(in srgb, var(--gold) 16%, var(--card));
+  color: var(--fg);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+}

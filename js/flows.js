@@ -162,10 +162,10 @@
 
   function matrixHtml(items) {
     const cells = {
-      "up-out": { title: "Kurs steigt, Geld fließt ab", hint: "Steigt ohne Zufluss" },
-      "up-in": { title: "Kurs steigt, Geld fließt zu", hint: "Steigt mit Zufluss" },
-      "down-out": { title: "Kurs fällt, Geld fließt ab", hint: "Fällt mit Abfluss" },
-      "down-in": { title: "Kurs fällt, Geld fließt zu", hint: "Fällt trotz Zufluss" },
+      "up-out": { title: "Kurs steigt, ETF-Geld fließt ab", hint: "Steigt ohne ETF-Zufluss" },
+      "up-in": { title: "Kurs steigt, ETF-Geld fließt zu", hint: "Steigt mit ETF-Zufluss" },
+      "down-out": { title: "Kurs fällt, ETF-Geld fließt ab", hint: "Fällt mit ETF-Abfluss" },
+      "down-in": { title: "Kurs fällt, ETF-Geld fließt zu", hint: "Fällt trotz ETF-Zufluss" },
     };
     const groups = { "up-out": [], "up-in": [], "down-out": [], "down-in": [] };
     for (const item of items) groups[quadrantOf(item)].push(item);
@@ -184,9 +184,8 @@
       </section>`;
     };
     return `<div class="matrix" role="group" aria-label="Umschichtungs-Matrix">
-      <div class="matrix-axis matrix-axis-y" aria-hidden="true"><span>Kurs ↑</span><span>Kurs ↓</span></div>
+      <p class="matrix-axis-x" aria-hidden="true"><span>Abfluss</span><span>Zufluss</span></p>
       <div class="matrix-grid">
-        <p class="matrix-axis-x" aria-hidden="true"><span>Abfluss</span><span>Zufluss</span></p>
         ${cell("up-out")}${cell("up-in")}${cell("down-out")}${cell("down-in")}
       </div>
     </div>`;
@@ -199,6 +198,7 @@
       ? `<p class="note">Der Freitag 27.11.2026 ist in der SSGA-Datei noch nicht enthalten. Die Werte gelten bis ${deDate(asof)}.</p>`
       : "";
     $("#app").innerHTML = `
+      <p class="scope-banner">Gemessen werden nur Zu- und Abflüsse der 11 SPDR-Sektor-ETFs (XLK, XLF …), nicht der gesamte Markt.</p>
       <div class="tool-row flow-tools">
         ${switcher(PERIODS, period, "period")}
         ${switcher(UNITS, unit, "unit")}
@@ -207,16 +207,16 @@
       ${gap}
       <div class="flow-board">
       <section class="card flow-card">
-        <p class="kicker">Sektor-Flüsse</p>
+        <p class="kicker">Sektor-ETF-Flüsse</p>
         ${items.length ? barsHtml(items) : `<p class="empty">Keine Flussdaten vorhanden.</p>`}
       </section>
       <section class="card matrix-card">
         <p class="kicker">Umschichtungs-Matrix</p>
-        <p class="note">Kursänderung und kumulierter Fluss über denselben Zeitraum.</p>
+        <p class="note">Kursänderung und Fluss der SPDR-Sektor-ETFs.</p>
         ${items.length ? matrixHtml(items) : ""}
       </section>
       </div>
-      <p class="source-note">Quelle: SSGA, Sektor-ETFs; Fluss = Anteilsänderung × NAV; keine Anlageberatung.</p>`;
+      <p class="source-note">Quelle: SSGA, 11 SPDR-Sektor-ETFs; Fluss = Anteilsänderung × NAV; keine Anlageberatung.</p>`;
   }
 
   document.addEventListener("click", (e) => {

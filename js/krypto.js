@@ -40,7 +40,7 @@
   function moneyPx(x) {
     if (x == null) return "–";
     const nd = x < 1 ? 4 : x < 100 ? 2 : 2;
-    return `${deNum(x, nd)} USD`;
+    return deNum(x, nd);
   }
 
   function chg(v) {
@@ -70,7 +70,7 @@
           <thead>
             <tr>
               <th>Name</th>
-              <th class="num">Kurs</th>
+              <th class="num">Kurs USD</th>
               <th class="num">1 Tag</th>
               <th class="num">1 Woche</th>
               <th class="num">1 Monat</th>
@@ -86,9 +86,9 @@
   function etfBox(cryptoFlows) {
     if (!cryptoFlows.length) {
       return `<section class="card">
-        <p class="kicker">Krypto-ETF-Flüsse</p>
+        <p class="kicker">Krypto-ETF-Flüsse (nur IBIT, ETHA)</p>
         <p class="empty">Daten werden gesammelt.</p>
-        <p class="note">IBIT und ETHA (iShares). Sobald mindestens zwei offizielle Stichtage vorliegen, erscheint der Fluss (Anteilsänderung × Preis).</p>
+        <p class="note">Nur IBIT und ETHA (iShares), nicht alle Krypto-ETFs. Sobald mindestens zwei offizielle Stichtage vorliegen, erscheint der Fluss (Anteilsänderung × Preis).</p>
       </section>`;
     }
     const byT = {};
@@ -114,9 +114,9 @@
       </div>`;
     }).join("");
     return `<section class="card">
-      <p class="kicker">Krypto-ETF-Flüsse</p>
+      <p class="kicker">Krypto-ETF-Flüsse (nur IBIT, ETHA)</p>
       <div class="etf-flow-grid">${cards}</div>
-      <p class="note">Quelle: iShares Holdings (IBIT, ETHA); Fluss = Anteilsänderung × NAV bzw. Kurs.</p>
+      <p class="note">Nur IBIT und ETHA (iShares), nicht alle Krypto-ETFs. Fluss = Anteilsänderung × NAV bzw. Kurs.</p>
     </section>`;
   }
 
@@ -159,7 +159,7 @@
     }
     if (etfFlowPct != null) {
       parts.push({
-        name: "Krypto-ETF-Fluss",
+        name: "Krypto-ETF-Fluss (nur IBIT, ETHA)",
         raw: etfFlowPct,
         score: Math.round(clip(50 + 50 * clip(etfFlowPct / 1.0, -1, 1), 0, 100)),
         label: dePct(etfFlowPct),
@@ -167,7 +167,7 @@
     }
     if (itFlowPct != null) {
       parts.push({
-        name: "IT-Fluss (XLK, 1 Woche)",
+        name: "IT-ETF-Fluss (nur XLK, 1 Woche)",
         raw: itFlowPct,
         score: Math.round(clip(50 + 50 * clip(itFlowPct / 1.0, -1, 1), 0, 100)),
         label: dePct(itFlowPct),
@@ -201,8 +201,8 @@
         <span class="zone-pill" style="color:${zone.color}">${escapeHtml(zone.name)}</span>
       </div>
       ${rows}
-      ${missingEtf ? `<p class="note">Krypto-ETF-Fluss noch ohne Historie. Die Anzeige nutzt vorerst den BTC-Trend und den IT-Fluss.</p>` : ""}
-      <p class="note">Rein beschreibend aus BTC-Trend, Krypto-ETF-Fluss und IT-Fluss. Keine Prognose.</p>
+      ${missingEtf ? `<p class="note">IBIT/ETHA-Fluss noch ohne Historie. Die Anzeige nutzt vorerst den BTC-Trend und den XLK-Fluss.</p>` : ""}
+      <p class="note">Rein beschreibend aus BTC-Trend, IBIT/ETHA-Fluss und XLK-Fluss. Keine Prognose. Die ETF-Flüsse gelten nur für diese Fonds, nicht für den gesamten Markt.</p>
     </section>`;
   }
 
@@ -257,6 +257,7 @@
       setStand({ stand: { label: (crypto.stand && crypto.stand.label) || ("US-Schluss " + deDate(crypto.asof_date)) } });
       const asof = crypto.asof_date;
       $("#app").innerHTML = `
+        <p class="scope-banner">Die ETF-Flüsse gelten nur für IBIT und ETHA sowie für den IT-Sektor-ETF XLK, nicht für den gesamten Markt.</p>
         <p class="note">Stichtag: <strong>US-Schluss ${deDate(asof)}</strong>. ${escapeHtml(crypto.stand_note || "")}</p>
         <div class="krypto-layout">
           ${tableHtml("Coins", crypto.coins || [], "Coins")}
@@ -266,7 +267,7 @@
             ${riskBarometer(crypto, cryptoFlows, sectorFlows)}
           </div>
         </div>
-        <p class="source-note">Quelle: Yahoo Finance (Kurse zum US-Schluss); Sektor-Flüsse SSGA; Krypto-ETFs iShares. Keine Anlageberatung.</p>`;
+        <p class="source-note">Quelle: Yahoo Finance (Kurse zum US-Schluss); XLK-Fluss SSGA (SPDR-IT-ETF); IBIT/ETHA iShares. Keine Anlageberatung.</p>`;
     } catch (err) {
       console.error(err);
       $("#app").innerHTML = `<p class="error">Die Krypto-Daten konnten nicht geladen werden.</p>`;

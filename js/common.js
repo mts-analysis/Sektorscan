@@ -1,5 +1,11 @@
 (() => {
   "use strict";
+  (function markSafariChrome() {
+    const ua = navigator.userAgent || "";
+    const apple = /iP(ad|hone|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const stand = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+    document.documentElement.classList.toggle("has-safari-chrome", !!(apple && !stand));
+  })();
   const C = {
     REFRESH_MS: 5 * 60 * 1000,
     ZONE_COLORS: ["#ff3b5c", "#f08c50", "#e9c46a", "#2cff8a", "#80f000"],
