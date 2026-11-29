@@ -1054,44 +1054,6 @@ a.chip { text-decoration: none; display: inline-block; }
 .chart-card { margin-bottom: 12px; }
 .chart-toggle { display: flex; gap: 8px; margin-bottom: 8px; }
 .chart-card .spark { width: 100%; height: 180px; }
-.heat-sec { margin: 0 0 12px; }
-.heat-sec h2 {
-  margin: 0 0 6px;
-  font-size: 0.85rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-}
-.heat-band { position: relative; width: 100%; }
-.heat-tile {
-  position: absolute;
-  box-sizing: border-box;
-  overflow: hidden;
-  border-radius: 8px;
-  color: #15171a;
-  text-decoration: none;
-  padding: 4px 6px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 1px;
-  line-height: 1.15;
-}
-.heat-tile .heat-name,
-.heat-tile .heat-meta,
-.heat-tile .heat-pct {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 100%;
-}
-.heat-tile .heat-name { font-weight: 800; }
-.heat-tile .heat-meta { font-size: 0.68rem; font-weight: 700; opacity: 0.8; }
-.heat-tile .heat-pct { font-size: 0.72rem; font-weight: 800; }
-@media (min-width: 800px) {
-  .heat-tile .heat-meta { font-size: 0.78rem; }
-  .heat-tile .heat-pct { font-size: 0.84rem; }
-}
 .compare-card { margin-bottom: 10px; }
 .compare-wrap { display: grid; gap: 10px; }
 @media (min-width: 800px) {
@@ -1144,7 +1106,6 @@ a.chip { text-decoration: none; display: inline-block; }
   border: 1px solid color-mix(in srgb, var(--gold) 50%, var(--line));
 }
 a.tile, a.card { display: block; color: inherit; text-decoration: none; }
-.heat-sec h2 a { color: inherit; text-decoration: none; }
 .sector-link { color: var(--sub); font-weight: 700; text-decoration: underline; }
 .theme-toggle {
   appearance: none;
@@ -1245,7 +1206,6 @@ a.tile, a.card { display: block; color: inherit; text-decoration: none; }
   font-size: 2.4rem;
   line-height: 1;
 }
-:root[data-theme="light"] .heat-tile { color: #fff; }
 @media (display-mode: standalone) {
   .page { padding-top: calc(10px + var(--safe-t)); }
 }
@@ -1259,8 +1219,6 @@ table.season { border-collapse: collapse; font-size: 0.68rem; min-width: 720px; 
 table.season th, table.season td { padding: 4px 6px; text-align: right; white-space: nowrap; }
 table.season th:first-child { text-align: left; position: sticky; left: 0; background: var(--bg1); }
 table.season tr.is-now { outline: 1px solid var(--lime); }
-.heat-cell strong, .heat-cell span { display: block; }
-.heat-cell span { font-weight: 600; color: var(--sub); }
 input[type="range"] { width: min(100%, 280px); accent-color: var(--lime); }
 .legal-banner {
   margin: 0 0 8px;

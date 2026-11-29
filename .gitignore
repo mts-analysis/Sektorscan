@@ -11,3 +11,6 @@ screenshots/
 .env.*
 *.pem
 *.key
+
+# collector download cache
+tools/.cache/

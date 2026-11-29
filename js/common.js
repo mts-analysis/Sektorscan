@@ -492,7 +492,7 @@
     document.dispatchEvent(new CustomEvent("mts-merk", { detail: { ticker, on } }));
   }, true);
 
-  const PAGES = ["index.html", "rad.html", "saison.html", "heatmap.html", "vergleich.html", "scanner.html", "topflop.html", "earnings.html"];
+  const PAGES = ["index.html", "rad.html", "saison.html", "vergleich.html", "scanner.html", "topflop.html", "earnings.html"];
 
   function pageFile() {
     const name = location.pathname.split("/").pop();
@@ -574,7 +574,7 @@
 
   function blockedSwipeTarget(node) {
     if (!node || !node.closest) return true;
-    if (node.closest(".ix-scroll, .market-row, .filter-sheet, .heat-band, .heat-sec, .tabs, .suggest, .range-fields, svg, canvas, input, textarea, select")) return true;
+    if (node.closest(".ix-scroll, .market-row, .filter-sheet, .tabs, .suggest, .range-fields, svg, canvas, input, textarea, select")) return true;
     const modal = document.getElementById("chart-modal");
     if (modal && !modal.hidden && modal.contains(node)) return true;
     let el = node;
@@ -647,6 +647,24 @@
       document.head.appendChild(spec);
     }
   }
+
+
+  // Cookie-free visitor counter (GoatCounter).
+  // ONE place to set the site code after Robert signs up at https://www.goatcounter.com/signup
+  // The hosted dashboard will be https://<CODE>.goatcounter.com
+  // Leave the placeholder unchanged until a real code exists — the script is not injected then.
+  const GOATCOUNTER_CODE = "REPLACE_WITH_GOATCOUNTER_CODE";
+  (function installGoatCounter() {
+    const code = String(GOATCOUNTER_CODE || "").trim();
+    if (!code || code === "REPLACE_WITH_GOATCOUNTER_CODE") return;
+    const host = location.hostname;
+    if (host === "localhost" || host === "127.0.0.1") return;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://gc.zgo.at/count.js";
+    script.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
+    document.body.appendChild(script);
+  })();
 
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
