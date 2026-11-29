@@ -482,9 +482,11 @@ def collect(days: Optional[int], full: bool, force_download: bool) -> tuple[list
             keep = hist[-days:]
         elif existing:
             last_official = hist[-1]["date"]
-            # append anything newer than what we already stored for this ticker
+            # Only append dates newer than the latest stored row. Missing older
+            # history is intentional (the first run stores a limited window).
             have = {d for d, t in existing_keys if t == ticker}
-            keep = [row for row in hist if row["date"] not in have]
+            newest = max(have) if have else None
+            keep = [row for row in hist if newest is None or row["date"] > newest]
             if not keep and last_official in have:
                 # still refresh the already-stored latest official day (NAV revisions)
                 keep = [hist[-1]]
