@@ -649,19 +649,17 @@
   }
 
 
-  // Cookie-free visitor counter (GoatCounter).
-  // ONE place to set the site code after Robert signs up at https://www.goatcounter.com/signup
-  // The hosted dashboard will be https://<CODE>.goatcounter.com
-  // Leave the placeholder unchanged until a real code exists — the script is not injected then.
-  const GOATCOUNTER_CODE = "REPLACE_WITH_GOATCOUNTER_CODE";
+  // Cookie-free visitor counter (GoatCounter). Site code lives in ONE place.
+  // Dashboard: https://mtssektorscan.goatcounter.com
+  const GOATCOUNTER_CODE = "mtssektorscan";
   (function installGoatCounter() {
     const code = String(GOATCOUNTER_CODE || "").trim();
-    if (!code || code === "REPLACE_WITH_GOATCOUNTER_CODE") return;
+    if (!code) return;
     const host = location.hostname;
     if (host === "localhost" || host === "127.0.0.1") return;
     const script = document.createElement("script");
     script.async = true;
-    script.src = "https://gc.zgo.at/count.js";
+    script.src = "//gc.zgo.at/count.js";
     script.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
     document.body.appendChild(script);
   })();
