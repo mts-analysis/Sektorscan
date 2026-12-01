@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-01T01:08:36Z",
+  "updated_at_utc": "2026-12-01T03:19:18Z",
   "asof_date": "2026-11-30",
   "stand": {
     "unix": 1796072400,
@@ -16,24 +16,19 @@
     "m1": "1 Monat (21 US-Handelstage)",
     "ytd": "Jahr bisher (seit dem letzten US-Handelstag des Vorjahrs)"
   },
-  "gaps": [
-    "COIN: no close on 2026-11-30",
-    "MSTR: no close on 2026-11-30",
-    "MARA: no close on 2026-11-30",
-    "RIOT: no close on 2026-11-30"
-  ],
+  "gaps": [],
   "coins": [
     {
       "id": "BTC",
       "ticker": "BTC-USD",
       "name": "Bitcoin",
       "kind": "coin",
-      "price": 58224.95,
+      "price": 58255.63,
       "currency": "USD",
-      "d1": -2.75,
-      "w1": -0.14,
-      "m1": -27.89,
-      "ytd": -33.48,
+      "d1": -2.65,
+      "w1": -0.11,
+      "m1": -27.86,
+      "ytd": -33.45,
       "session_date": "2026-11-30"
     },
     {
@@ -41,12 +36,12 @@
       "ticker": "ETH-USD",
       "name": "Ethereum",
       "kind": "coin",
-      "price": 1629.2,
+      "price": 1628.5,
       "currency": "USD",
-      "d1": -2.43,
-      "w1": 1.88,
-      "m1": -30.2,
-      "ytd": -45.2,
+      "d1": -2.57,
+      "w1": 1.84,
+      "m1": -30.24,
+      "ytd": -45.23,
       "session_date": "2026-11-30"
     },
     {
@@ -54,12 +49,12 @@
       "ticker": "SOL-USD",
       "name": "Solana",
       "kind": "coin",
-      "price": 70.65,
+      "price": 70.64,
       "currency": "USD",
-      "d1": -1.96,
+      "d1": -1.82,
       "w1": 4.82,
-      "m1": -29.13,
-      "ytd": -43.04,
+      "m1": -29.15,
+      "ytd": -43.05,
       "session_date": "2026-11-30"
     },
     {
@@ -67,12 +62,12 @@
       "ticker": "XRP-USD",
       "name": "XRP",
       "kind": "coin",
-      "price": 0.9257,
+      "price": 0.926,
       "currency": "USD",
-      "d1": -2.41,
-      "w1": 4.41,
-      "m1": -27.72,
-      "ytd": -49.4,
+      "d1": -2.3,
+      "w1": 4.46,
+      "m1": -27.7,
+      "ytd": -49.39,
       "session_date": "2026-11-30"
     },
     {
@@ -93,12 +88,12 @@
       "ticker": "DOGE-USD",
       "name": "Dogecoin",
       "kind": "coin",
-      "price": 0.05779,
+      "price": 0.05776,
       "currency": "USD",
-      "d1": 0.0,
+      "d1": -0.16,
       "w1": 9.6,
-      "m1": -27.01,
-      "ytd": -50.64,
+      "m1": -27.05,
+      "ytd": -50.66,
       "session_date": "2026-11-30"
     },
     {
@@ -109,7 +104,7 @@
       "price": 0.14319,
       "currency": "USD",
       "d1": -4.16,
-      "w1": 2.97,
+      "w1": 2.96,
       "m1": -29.09,
       "ytd": -57.07,
       "session_date": "2026-11-30"
@@ -119,12 +114,12 @@
       "ticker": "AVAX-USD",
       "name": "Avalanche",
       "kind": "coin",
-      "price": 6.398,
+      "price": 6.394,
       "currency": "USD",
-      "d1": -3.75,
-      "w1": -0.71,
-      "m1": -27.66,
-      "ytd": -48.17,
+      "d1": -3.82,
+      "w1": -0.75,
+      "m1": -27.7,
+      "ytd": -48.2,
       "session_date": "2026-11-30"
     },
     {
@@ -135,7 +130,7 @@
       "price": 9.065,
       "currency": "USD",
       "d1": -3.38,
-      "w1": 9.11,
+      "w1": 9.06,
       "m1": -22.36,
       "ytd": -26.04,
       "session_date": "2026-11-30"
@@ -145,12 +140,12 @@
       "ticker": "TRX-USD",
       "name": "TRON",
       "kind": "coin",
-      "price": 0.29491,
+      "price": 0.294884,
       "currency": "USD",
-      "d1": -1.85,
-      "w1": -1.98,
-      "m1": -10.95,
-      "ytd": 4.21,
+      "d1": -1.86,
+      "w1": -1.99,
+      "m1": -10.96,
+      "ytd": 4.2,
       "session_date": "2026-11-30"
     }
   ],
@@ -160,12 +155,12 @@
       "ticker": "COIN",
       "name": "Coinbase",
       "kind": "stock",
-      "price": null,
+      "price": 103.91,
       "currency": "USD",
-      "d1": null,
-      "w1": null,
-      "m1": null,
-      "ytd": null,
+      "d1": -2.92,
+      "w1": 1.9,
+      "m1": -35.29,
+      "ytd": -54.05,
       "session_date": "2026-11-30"
     },
     {
@@ -173,12 +168,12 @@
       "ticker": "MSTR",
       "name": "MicroStrategy",
       "kind": "stock",
-      "price": null,
+      "price": 79.55,
       "currency": "USD",
-      "d1": null,
-      "w1": null,
-      "m1": null,
-      "ytd": null,
+      "d1": -2.54,
+      "w1": 2.25,
+      "m1": -43.83,
+      "ytd": -47.65,
       "session_date": "2026-11-30"
     },
     {
@@ -186,12 +181,12 @@
       "ticker": "MARA",
       "name": "Marathon Digital",
       "kind": "stock",
-      "price": null,
+      "price": 5.77,
       "currency": "USD",
-      "d1": null,
-      "w1": null,
-      "m1": null,
-      "ytd": null,
+      "d1": 3.22,
+      "w1": 13.36,
+      "m1": -19.53,
+      "ytd": -35.75,
       "session_date": "2026-11-30"
     },
     {
@@ -199,12 +194,12 @@
       "ticker": "RIOT",
       "name": "Riot Platforms",
       "kind": "stock",
-      "price": null,
+      "price": 18.83,
       "currency": "USD",
-      "d1": null,
-      "w1": null,
-      "m1": null,
-      "ytd": null,
+      "d1": 6.69,
+      "w1": 16.02,
+      "m1": 37.05,
+      "ytd": 48.62,
       "session_date": "2026-11-30"
     }
   ]
