@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-03T22:22:41Z",
+  "updated_at_utc": "2026-12-03T22:37:52Z",
   "stand": {
     "unix": 1796333961,
     "iso_utc": "2026-12-03T21:39:21Z",
@@ -978,9 +978,9 @@
       },
       "price_currency": "USD",
       "stock_session": "2026-12-03",
-      "up_stocks": 255,
+      "up_stocks": 256,
       "down_stocks": 239,
-      "n_stocks": 498
+      "n_stocks": 499
     },
     {
       "id": "DAX",
