@@ -1,11 +1,11 @@
 {
-  "updated_at_utc": "2026-12-04T08:27:58Z",
+  "updated_at_utc": "2026-12-04T09:43:38Z",
   "stand": {
-    "unix": 1796331600,
-    "iso_utc": "2026-12-03T21:00:00Z",
-    "et": "03.12.2026, 16:00 ET",
-    "mez": "03.12.2026, 22:00 MEZ",
-    "label": "03.12.2026, 16:00 ET / 22:00 MEZ"
+    "unix": 1796333961,
+    "iso_utc": "2026-12-03T21:39:21Z",
+    "et": "03.12.2026, 16:39 ET",
+    "mez": "03.12.2026, 22:39 MEZ",
+    "label": "03.12.2026, 16:39 ET / 22:39 MEZ"
   },
   "stand_note": "ca. 15 Min. verzögert",
   "source": "Yahoo Finance (unofficial chart API, Schlusskurs bzw. zeitverzögerter Kurs, unverzögert nicht verfügbar)",
@@ -950,11 +950,11 @@
         7405.98
       ],
       "stand": {
-        "unix": 1796331600,
-        "iso_utc": "2026-12-03T21:00:00Z",
-        "et": "03.12.2026, 16:00 ET",
-        "mez": "03.12.2026, 22:00 MEZ",
-        "label": "03.12.2026, 16:00 ET / 22:00 MEZ"
+        "unix": 1796333961,
+        "iso_utc": "2026-12-03T21:39:21Z",
+        "et": "03.12.2026, 16:39 ET",
+        "mez": "03.12.2026, 22:39 MEZ",
+        "label": "03.12.2026, 16:39 ET / 22:39 MEZ"
       },
       "up": 6,
       "down": 5,
@@ -986,8 +986,8 @@
       "id": "DAX",
       "name": "DAX 40",
       "ticker": "^GDAXI",
-      "price": 25735.55,
-      "pct": -0.3,
+      "price": 25854.66,
+      "pct": 0.16,
       "session_date": "2026-12-04",
       "sparkline": [
         24944.9492,
@@ -1049,42 +1049,42 @@
         24702.1309,
         25373.6797,
         25801.2402,
-        25735.5508
+        25854.6602
       ],
       "stand": {
-        "unix": 1796371978,
-        "iso_utc": "2026-12-04T08:12:58Z",
-        "et": "04.12.2026, 03:12 ET",
-        "mez": "04.12.2026, 09:12 MEZ",
-        "label": "04.12.2026, 03:12 ET / 09:12 MEZ"
+        "unix": 1796376517,
+        "iso_utc": "2026-12-04T09:28:37Z",
+        "et": "04.12.2026, 04:28 ET",
+        "mez": "04.12.2026, 10:28 MEZ",
+        "label": "04.12.2026, 04:28 ET / 10:28 MEZ"
       },
       "currency": "EUR",
       "price_currency": "EUR",
       "stock_session": "2026-12-04",
-      "up_stocks": 23,
-      "down_stocks": 17,
+      "up_stocks": 26,
+      "down_stocks": 14,
       "n_stocks": 40,
       "barometer": {
-        "score": 62,
+        "score": 63,
         "zone": 3,
         "zone_name": "Rückenwind",
-        "prev_score": 67,
+        "prev_score": 64,
         "prev_zone_name": "Rückenwind",
         "components": {
           "breadth": 75.0,
-          "trend": 74.9,
-          "momentum": 53.3,
-          "risk": 46.6
+          "trend": 77.7,
+          "momentum": 57.6,
+          "risk": 41.8
         },
         "session_date": "2026-12-04",
-        "prev_session_date": "2026-12-02",
+        "prev_session_date": "2026-12-03",
         "source": "Yahoo Finance, gleiche Formel (Breite, Trend, Momentum, Risiko), Sektoren gleichgewichtet aus den Indexmitgliedern"
       },
       "sectors": [
         {
           "name": "Technologie",
           "n": 2,
-          "pct": 0.28,
+          "pct": -0.56,
           "sparkline": [
             100.0,
             102.59,
@@ -1114,13 +1114,14 @@
             89.56,
             89.9,
             90.09,
-            90.35
+            91.49,
+            90.87
           ]
         },
         {
           "name": "Finanzen",
           "n": 6,
-          "pct": -2.93,
+          "pct": -0.31,
           "sparkline": [
             100.0,
             100.23,
@@ -1150,13 +1151,14 @@
             102.12,
             103.06,
             103.07,
-            100.1
+            100.9,
+            100.63
           ]
         },
         {
           "name": "Gesundheit",
           "n": 6,
-          "pct": 0.84,
+          "pct": 0.86,
           "sparkline": [
             100.0,
             100.01,
@@ -1186,13 +1188,14 @@
             104.32,
             105.4,
             105.94,
-            106.81
+            106.18,
+            107.09
           ]
         },
         {
           "name": "Zyklischer Konsum",
           "n": 6,
-          "pct": -1.3,
+          "pct": -0.66,
           "sparkline": [
             100.0,
             98.51,
@@ -1222,13 +1225,14 @@
             102.37,
             102.28,
             101.66,
-            100.39
+            100.86,
+            100.16
           ]
         },
         {
           "name": "Basiskonsum",
           "n": 2,
-          "pct": 0.86,
+          "pct": 1.49,
           "sparkline": [
             100.0,
             97.99,
@@ -1258,13 +1262,14 @@
             105.12,
             104.82,
             106.34,
-            107.26
+            106.14,
+            107.73
           ]
         },
         {
           "name": "Industrie",
           "n": 9,
-          "pct": 1.08,
+          "pct": 0.16,
           "sparkline": [
             100.0,
             100.93,
@@ -1294,13 +1299,14 @@
             96.8,
             98.04,
             99.7,
-            100.75
+            101.3,
+            101.33
           ]
         },
         {
           "name": "Grundstoffe",
           "n": 4,
-          "pct": -0.0,
+          "pct": 0.25,
           "sparkline": [
             100.0,
             100.35,
@@ -1330,13 +1336,14 @@
             102.69,
             103.07,
             103.31,
-            103.4
+            103.39,
+            103.67
           ]
         },
         {
           "name": "Versorger",
           "n": 2,
-          "pct": 0.13,
+          "pct": 0.34,
           "sparkline": [
             100.0,
             101.02,
@@ -1366,13 +1373,14 @@
             102.38,
             103.3,
             105.15,
-            105.28
+            105.28,
+            105.63
           ]
         },
         {
           "name": "Immobilien",
           "n": 1,
-          "pct": 1.94,
+          "pct": 1.28,
           "sparkline": [
             100.0,
             99.76,
@@ -1402,13 +1410,14 @@
             105.91,
             105.34,
             107.0,
-            109.08
+            108.32,
+            109.71
           ]
         },
         {
           "name": "Kommunikation",
           "n": 2,
-          "pct": 1.46,
+          "pct": 1.75,
           "sparkline": [
             100.0,
             99.87,
@@ -1438,13 +1447,14 @@
             103.41,
             103.9,
             105.01,
-            106.48
+            105.18,
+            107.02
           ]
         }
       ],
       "up": 7,
-      "down": 2,
-      "flat": 1
+      "down": 3,
+      "flat": 0
     },
     {
       "id": "KS200",
@@ -2389,8 +2399,8 @@
       "id": "UKX",
       "name": "FTSE 100",
       "ticker": "^FTSE",
-      "price": 10952.23,
-      "pct": 0.24,
+      "price": 10985.79,
+      "pct": 0.54,
       "session_date": "2026-12-04",
       "sparkline": [
         10360.2998,
@@ -2452,42 +2462,42 @@
         10426.9004,
         10695.2002,
         10924.0996,
-        10952.2305
+        10985.79
       ],
       "stand": {
-        "unix": 1796371977,
-        "iso_utc": "2026-12-04T08:12:57Z",
-        "et": "04.12.2026, 03:12 ET",
-        "mez": "04.12.2026, 09:12 MEZ",
-        "label": "04.12.2026, 03:12 ET / 09:12 MEZ"
+        "unix": 1796376518,
+        "iso_utc": "2026-12-04T09:28:38Z",
+        "et": "04.12.2026, 04:28 ET",
+        "mez": "04.12.2026, 10:28 MEZ",
+        "label": "04.12.2026, 04:28 ET / 10:28 MEZ"
       },
       "currency": "GBP",
       "price_currency": "GBP",
       "stock_session": "2026-12-04",
-      "up_stocks": 52,
-      "down_stocks": 48,
+      "up_stocks": 59,
+      "down_stocks": 41,
       "n_stocks": 100,
       "barometer": {
-        "score": 70,
+        "score": 71,
         "zone": 3,
         "zone_name": "Rückenwind",
-        "prev_score": 73,
+        "prev_score": 67,
         "prev_zone_name": "Rückenwind",
         "components": {
-          "breadth": 68.2,
-          "trend": 85.1,
-          "momentum": 81.4,
-          "risk": 44.7
+          "breadth": 72.7,
+          "trend": 86.7,
+          "momentum": 84.4,
+          "risk": 41.3
         },
         "session_date": "2026-12-04",
-        "prev_session_date": "2026-12-02",
+        "prev_session_date": "2026-12-03",
         "source": "Yahoo Finance, gleiche Formel (Breite, Trend, Momentum, Risiko), Sektoren gleichgewichtet aus den Indexmitgliedern"
       },
       "sectors": [
         {
           "name": "Technologie",
           "n": 2,
-          "pct": 0.48,
+          "pct": 0.11,
           "sparkline": [
             100.0,
             100.3,
@@ -2517,13 +2527,14 @@
             91.66,
             91.77,
             92.1,
-            92.56
+            92.96,
+            93.11
           ]
         },
         {
           "name": "Finanzen",
           "n": 25,
-          "pct": -0.7,
+          "pct": 0.03,
           "sparkline": [
             100.0,
             100.26,
@@ -2553,13 +2564,14 @@
             100.2,
             100.72,
             101.49,
-            100.78
+            101.0,
+            101.05
           ]
         },
         {
           "name": "Gesundheit",
           "n": 5,
-          "pct": 1.39,
+          "pct": 1.68,
           "sparkline": [
             100.0,
             99.23,
@@ -2589,13 +2601,14 @@
             103.99,
             104.14,
             105.64,
-            107.1
+            105.63,
+            107.42
           ]
         },
         {
           "name": "Zyklischer Konsum",
           "n": 11,
-          "pct": 0.21,
+          "pct": -0.27,
           "sparkline": [
             100.0,
             99.78,
@@ -2625,13 +2638,14 @@
             101.81,
             101.83,
             101.53,
-            101.77
+            102.05,
+            101.76
           ]
         },
         {
           "name": "Basiskonsum",
           "n": 10,
-          "pct": 0.57,
+          "pct": 1.35,
           "sparkline": [
             100.0,
             99.05,
@@ -2661,13 +2675,14 @@
             103.34,
             103.75,
             105.21,
-            105.81
+            104.67,
+            106.1
           ]
         },
         {
           "name": "Industrie",
           "n": 18,
-          "pct": 1.36,
+          "pct": 0.11,
           "sparkline": [
             100.0,
             100.24,
@@ -2697,13 +2712,14 @@
             102.74,
             103.67,
             104.99,
-            106.45
+            106.51,
+            106.64
           ]
         },
         {
           "name": "Energie",
           "n": 4,
-          "pct": -1.03,
+          "pct": 0.19,
           "sparkline": [
             100.0,
             98.47,
@@ -2733,13 +2749,14 @@
             89.88,
             90.86,
             91.88,
-            91.0
+            90.71,
+            90.91
           ]
         },
         {
           "name": "Grundstoffe",
           "n": 7,
-          "pct": -0.39,
+          "pct": -1.83,
           "sparkline": [
             100.0,
             102.15,
@@ -2769,13 +2786,14 @@
             93.22,
             94.62,
             95.79,
-            95.48
+            97.7,
+            95.96
           ]
         },
         {
           "name": "Versorger",
           "n": 6,
-          "pct": 0.73,
+          "pct": 0.79,
           "sparkline": [
             100.0,
             100.16,
@@ -2805,13 +2823,14 @@
             100.27,
             101.29,
             102.5,
-            103.31
+            102.6,
+            103.46
           ]
         },
         {
           "name": "Immobilien",
           "n": 5,
-          "pct": 0.39,
+          "pct": 0.85,
           "sparkline": [
             100.0,
             100.53,
@@ -2841,13 +2860,14 @@
             102.41,
             102.24,
             102.41,
-            102.8
+            102.26,
+            103.14
           ]
         },
         {
           "name": "Kommunikation",
           "n": 7,
-          "pct": 0.02,
+          "pct": 0.77,
           "sparkline": [
             100.0,
             100.03,
@@ -2877,12 +2897,13 @@
             97.21,
             97.42,
             99.12,
-            99.16
+            98.52,
+            99.29
           ]
         }
       ],
-      "up": 8,
-      "down": 3,
+      "up": 9,
+      "down": 2,
       "flat": 0
     },
     {
@@ -3419,11 +3440,11 @@
         51156.8711
       ],
       "stand": {
-        "unix": 1796331600,
-        "iso_utc": "2026-12-03T21:00:00Z",
-        "et": "03.12.2026, 16:00 ET",
-        "mez": "03.12.2026, 22:00 MEZ",
-        "label": "03.12.2026, 16:00 ET / 22:00 MEZ"
+        "unix": 1796333960,
+        "iso_utc": "2026-12-03T21:39:20Z",
+        "et": "03.12.2026, 16:39 ET",
+        "mez": "03.12.2026, 22:39 MEZ",
+        "label": "03.12.2026, 16:39 ET / 22:39 MEZ"
       },
       "currency": "USD",
       "price_currency": "USD",
