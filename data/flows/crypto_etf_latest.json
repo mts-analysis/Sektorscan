@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-04T12:00:07Z",
+  "updated_at_utc": "2026-12-05T11:57:21Z",
   "asof_date": "2026-12-03",
   "source": "SSGA navhist (shares, NAV, AUM); Yahoo Finance (optional close)",
   "flow_definition": "flow_usd = (shares_t - shares_{t-1}) * NAV_t; flow_pct_aum = 100 * flow_usd / AUM_t",
