@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-04T21:50:02Z",
+  "updated_at_utc": "2026-12-07T00:43:53Z",
   "asof_date": "2026-12-04",
   "stand": {
     "unix": 1796418000,
@@ -181,12 +181,12 @@
       "ticker": "MARA",
       "name": "Marathon Digital",
       "kind": "stock",
-      "price": 5.075,
+      "price": 5.08,
       "currency": "USD",
-      "d1": -12.8,
-      "w1": -9.21,
-      "m1": -26.13,
-      "ytd": -43.49,
+      "d1": -12.71,
+      "w1": -9.12,
+      "m1": -26.06,
+      "ytd": -43.43,
       "session_date": "2026-12-04"
     },
     {
