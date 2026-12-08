@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-08T00:51:41Z",
+  "updated_at_utc": "2026-12-08T02:16:47Z",
   "asof_date": "2026-12-07",
   "stand": {
     "unix": 1796677200,
@@ -16,7 +16,12 @@
     "m1": "1 Monat (21 US-Handelstage)",
     "ytd": "Jahr bisher (seit dem letzten US-Handelstag des Vorjahrs)"
   },
-  "gaps": [],
+  "gaps": [
+    "COIN: no close on 2026-12-07",
+    "MSTR: no close on 2026-12-07",
+    "MARA: no close on 2026-12-07",
+    "RIOT: no close on 2026-12-07"
+  ],
   "coins": [
     {
       "id": "BTC",
@@ -155,12 +160,12 @@
       "ticker": "COIN",
       "name": "Coinbase",
       "kind": "stock",
-      "price": 98.55,
+      "price": null,
       "currency": "USD",
-      "d1": 7.92,
-      "w1": -5.16,
-      "m1": -27.97,
-      "ytd": -56.42,
+      "d1": null,
+      "w1": null,
+      "m1": null,
+      "ytd": null,
       "session_date": "2026-12-07"
     },
     {
@@ -168,12 +173,12 @@
       "ticker": "MSTR",
       "name": "MicroStrategy",
       "kind": "stock",
-      "price": 65.07,
+      "price": null,
       "currency": "USD",
-      "d1": 1.04,
-      "w1": -18.2,
-      "m1": -49.68,
-      "ytd": -57.18,
+      "d1": null,
+      "w1": null,
+      "m1": null,
+      "ytd": null,
       "session_date": "2026-12-07"
     },
     {
@@ -181,12 +186,12 @@
       "ticker": "MARA",
       "name": "Marathon Digital",
       "kind": "stock",
-      "price": 4.75,
+      "price": null,
       "currency": "USD",
-      "d1": -6.5,
-      "w1": -17.68,
-      "m1": -19.22,
-      "ytd": -47.1,
+      "d1": null,
+      "w1": null,
+      "m1": null,
+      "ytd": null,
       "session_date": "2026-12-07"
     },
     {
@@ -194,12 +199,12 @@
       "ticker": "RIOT",
       "name": "Riot Platforms",
       "kind": "stock",
-      "price": 17.54,
+      "price": null,
       "currency": "USD",
-      "d1": -5.85,
-      "w1": -6.85,
-      "m1": 18.83,
-      "ytd": 38.44,
+      "d1": null,
+      "w1": null,
+      "m1": null,
+      "ytd": null,
       "session_date": "2026-12-07"
     }
   ]
