@@ -12,3 +12,5 @@ date,ticker,name,shares,nav,aum_usd,close,delta_shares,flow_usd,flow_pct_aum,sou
 2026-12-04,IBIT,iShares Bitcoin Trust,1273360000,28.218777,35932662066.37,27.55,-14240000,-401835386.56,-1.118301,ishares-holdings+yahoo-close,
 2026-12-07,ETHA,iShares Ethereum Trust,103293284,33.00915,3409623488.25,32.94,-1840000,-60736835.69,-1.781336,ishares-holdings+yahoo-close,
 2026-12-07,IBIT,iShares Bitcoin Trust,1254000000,26.747354,33541181684.58,26.96,-19360000,-517828769.87,-1.54386,ishares-holdings+yahoo-close,
+2026-12-09,ETHA,iShares Ethereum Trust,105733284,34.4263,3640005746.24,34,2440000,84000171.8,2.307693,ishares-holdings+yahoo-close,
+2026-12-09,IBIT,iShares Bitcoin Trust,1254600000,28.732402,36047671594.23,28.37,600000,17239441.22,0.047824,ishares-holdings+yahoo-close,
