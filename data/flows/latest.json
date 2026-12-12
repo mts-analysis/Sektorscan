@@ -1,9 +1,11 @@
 {
-  "updated_at_utc": "2026-12-11T11:52:33Z",
+  "updated_at_utc": "2026-12-12T11:59:00Z",
   "asof_date": "2026-12-10",
   "source": "SSGA navhist (shares, NAV, AUM); Yahoo Finance (optional close)",
   "flow_definition": "flow_usd = (shares_t - shares_{t-1}) * NAV_t; flow_pct_aum = 100 * flow_usd / AUM_t",
-  "gaps": [],
+  "gaps": [
+    "SSGA navhist latest date is 2026-12-10; Yahoo already has closes on 2026-12-11 (shares/NAV/flow not yet available for those sessions)"
+  ],
   "rows": [
     {
       "date": "2026-12-10",
