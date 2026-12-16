@@ -1,12 +1,12 @@
 {
-  "updated_at_utc": "2026-12-15T12:14:34Z",
-  "asof_date": "2026-12-14",
+  "updated_at_utc": "2026-12-16T05:58:19Z",
+  "asof_date": "2026-12-15",
   "stand": {
-    "unix": 1797282000,
-    "iso_utc": "2026-12-14T21:00:00Z",
-    "et": "14.12.2026, 16:00 ET",
-    "mez": "14.12.2026, 22:00 MEZ",
-    "label": "US-Schluss 14.12.2026"
+    "unix": 1797368400,
+    "iso_utc": "2026-12-15T21:00:00Z",
+    "et": "15.12.2026, 16:00 ET",
+    "mez": "15.12.2026, 22:00 MEZ",
+    "label": "US-Schluss 15.12.2026"
   },
   "stand_note": "Kurse zum US-Börsenschluss (nicht der 24/7-Livepreis). Ca. 15 Min. verzögert.",
   "source": "Yahoo Finance (unofficial chart API); Stichtag ist der US-Börsenschluss",
@@ -23,130 +23,130 @@
       "ticker": "BTC-USD",
       "name": "Bitcoin",
       "kind": "coin",
-      "price": 46469.78,
+      "price": 45359.17,
       "currency": "USD",
-      "d1": -0.07,
-      "w1": -2.51,
-      "m1": -34.87,
-      "ytd": -46.91,
-      "session_date": "2026-12-14"
+      "d1": -2.39,
+      "w1": -4.39,
+      "m1": -34.11,
+      "ytd": -48.18,
+      "session_date": "2026-12-15"
     },
     {
       "id": "ETH",
       "ticker": "ETH-USD",
       "name": "Ethereum",
       "kind": "coin",
-      "price": 1431.5,
+      "price": 1402.12,
       "currency": "USD",
-      "d1": -0.32,
-      "w1": -1.7,
-      "m1": -28.92,
-      "ytd": -51.85,
-      "session_date": "2026-12-14"
+      "d1": -2.05,
+      "w1": -2.18,
+      "m1": -27.96,
+      "ytd": -52.84,
+      "session_date": "2026-12-15"
     },
     {
       "id": "SOL",
       "ticker": "SOL-USD",
       "name": "Solana",
       "kind": "coin",
-      "price": 56.43,
+      "price": 55.76,
       "currency": "USD",
-      "d1": 0.75,
-      "w1": -5.22,
-      "m1": -30.52,
-      "ytd": -54.51,
-      "session_date": "2026-12-14"
+      "d1": -1.19,
+      "w1": -6.85,
+      "m1": -30.2,
+      "ytd": -55.05,
+      "session_date": "2026-12-15"
     },
     {
       "id": "XRP",
       "ticker": "XRP-USD",
       "name": "XRP",
       "kind": "coin",
-      "price": 0.7599,
+      "price": 0.7546,
       "currency": "USD",
-      "d1": -1.09,
-      "w1": -4.19,
-      "m1": -26.56,
-      "ytd": -58.47,
-      "session_date": "2026-12-14"
+      "d1": -0.7,
+      "w1": -4.51,
+      "m1": -26.17,
+      "ytd": -58.76,
+      "session_date": "2026-12-15"
     },
     {
       "id": "BNB",
       "ticker": "BNB-USD",
       "name": "BNB",
       "kind": "coin",
-      "price": 439.46,
+      "price": 437.03,
       "currency": "USD",
-      "d1": -0.77,
-      "w1": -2.72,
-      "m1": -32.78,
-      "ytd": -48.99,
-      "session_date": "2026-12-14"
+      "d1": -0.55,
+      "w1": -2.03,
+      "m1": -31.42,
+      "ytd": -49.27,
+      "session_date": "2026-12-15"
     },
     {
       "id": "DOGE",
       "ticker": "DOGE-USD",
       "name": "Dogecoin",
       "kind": "coin",
-      "price": 0.04661,
+      "price": 0.04493,
       "currency": "USD",
-      "d1": -0.72,
-      "w1": -5.01,
-      "m1": -29.14,
-      "ytd": -60.19,
-      "session_date": "2026-12-14"
+      "d1": -3.6,
+      "w1": -8.27,
+      "m1": -31.24,
+      "ytd": -61.62,
+      "session_date": "2026-12-15"
     },
     {
       "id": "ADA",
       "ticker": "ADA-USD",
       "name": "Cardano",
       "kind": "coin",
-      "price": 0.11941,
+      "price": 0.12137,
       "currency": "USD",
-      "d1": -4.48,
-      "w1": -8.44,
-      "m1": -30.66,
-      "ytd": -64.2,
-      "session_date": "2026-12-14"
+      "d1": 1.64,
+      "w1": -6.12,
+      "m1": -28.86,
+      "ytd": -63.61,
+      "session_date": "2026-12-15"
     },
     {
       "id": "AVAX",
       "ticker": "AVAX-USD",
       "name": "Avalanche",
       "kind": "coin",
-      "price": 5.611,
+      "price": 5.578,
       "currency": "USD",
-      "d1": -0.67,
-      "w1": -0.55,
-      "m1": -32.65,
-      "ytd": -54.54,
-      "session_date": "2026-12-14"
+      "d1": -0.59,
+      "w1": -2.28,
+      "m1": -33.41,
+      "ytd": -54.81,
+      "session_date": "2026-12-15"
     },
     {
       "id": "LINK",
       "ticker": "LINK-USD",
       "name": "Chainlink",
       "kind": "coin",
-      "price": 7.02,
+      "price": 7.067,
       "currency": "USD",
-      "d1": -1.69,
-      "w1": -5.91,
-      "m1": -30.13,
-      "ytd": -42.73,
-      "session_date": "2026-12-14"
+      "d1": 0.67,
+      "w1": -3.77,
+      "m1": -29.03,
+      "ytd": -42.34,
+      "session_date": "2026-12-15"
     },
     {
       "id": "TRX",
       "ticker": "TRX-USD",
       "name": "TRON",
       "kind": "coin",
-      "price": 0.277942,
+      "price": 0.279872,
       "currency": "USD",
-      "d1": 3.51,
-      "w1": 4.54,
-      "m1": -11.87,
-      "ytd": -1.79,
-      "session_date": "2026-12-14"
+      "d1": 0.69,
+      "w1": 4.25,
+      "m1": -10.54,
+      "ytd": -1.11,
+      "session_date": "2026-12-15"
     }
   ],
   "stocks": [
@@ -157,11 +157,11 @@
       "kind": "stock",
       "price": 94.69,
       "currency": "USD",
-      "d1": -2.91,
-      "w1": -3.92,
-      "m1": -27.54,
+      "d1": 0.0,
+      "w1": -4.03,
+      "m1": -25.82,
       "ytd": -58.13,
-      "session_date": "2026-12-14"
+      "session_date": "2026-12-15"
     },
     {
       "id": "MSTR",
@@ -170,11 +170,11 @@
       "kind": "stock",
       "price": 59.05,
       "currency": "USD",
-      "d1": -1.85,
-      "w1": -9.25,
-      "m1": -48.39,
+      "d1": 0.0,
+      "w1": -8.31,
+      "m1": -47.1,
       "ytd": -61.14,
-      "session_date": "2026-12-14"
+      "session_date": "2026-12-15"
     },
     {
       "id": "MARA",
@@ -183,11 +183,11 @@
       "kind": "stock",
       "price": 4.38,
       "currency": "USD",
-      "d1": -5.6,
-      "w1": -7.79,
-      "m1": -39.17,
+      "d1": 0.0,
+      "w1": -7.59,
+      "m1": -37.34,
       "ytd": -51.22,
-      "session_date": "2026-12-14"
+      "session_date": "2026-12-15"
     },
     {
       "id": "RIOT",
@@ -196,11 +196,11 @@
       "kind": "stock",
       "price": 16.17,
       "currency": "USD",
-      "d1": -1.82,
-      "w1": -7.81,
-      "m1": -9.31,
+      "d1": 0.0,
+      "w1": -5.71,
+      "m1": -7.71,
       "ytd": 27.62,
-      "session_date": "2026-12-14"
+      "session_date": "2026-12-15"
     }
   ]
 }
