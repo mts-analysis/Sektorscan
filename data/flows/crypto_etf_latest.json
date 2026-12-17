@@ -1,23 +1,35 @@
 {
-  "updated_at_utc": "2026-12-16T11:56:32Z",
-  "asof_date": "2026-12-14",
+  "updated_at_utc": "2026-12-17T11:55:24Z",
+  "asof_date": "2026-12-16",
   "source": "SSGA navhist (shares, NAV, AUM); Yahoo Finance (optional close)",
   "flow_definition": "flow_usd = (shares_t - shares_{t-1}) * NAV_t; flow_pct_aum = 100 * flow_usd / AUM_t",
-  "gaps": [
-    "IBIT: HTTP Error 403: Forbidden"
-  ],
+  "gaps": [],
   "rows": [
     {
-      "date": "2026-12-14",
+      "date": "2026-12-16",
       "ticker": "ETHA",
       "name": "iShares Ethereum Trust",
-      "shares": 110653284.0,
-      "nav": 32.742069,
-      "aum_usd": 3623017505.02,
-      "close": 32.35,
-      "delta_shares": 1320000.0,
-      "flow_usd": 43219531.62,
-      "flow_pct_aum": 1.192915,
+      "shares": 111093284.0,
+      "nav": 29.629454,
+      "aum_usd": 3291633304.2,
+      "close": 30.58,
+      "delta_shares": 440000.0,
+      "flow_usd": 13036959.59,
+      "flow_pct_aum": 0.396064,
+      "source": "ishares-holdings+yahoo-close",
+      "note": ""
+    },
+    {
+      "date": "2026-12-16",
+      "ticker": "IBIT",
+      "name": "iShares Bitcoin Trust",
+      "shares": 1244080000.0,
+      "nav": 24.137092,
+      "aum_usd": 30028473978.82,
+      "close": 24.76,
+      "delta_shares": -14200000.0,
+      "flow_usd": -342746712.83,
+      "flow_pct_aum": -1.141406,
       "source": "ishares-holdings+yahoo-close",
       "note": ""
     }
