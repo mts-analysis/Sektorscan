@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2026-12-24T22:50:49Z",
+  "updated_at_utc": "2026-12-25T01:11:10Z",
   "asof_date": "2026-12-24",
   "stand": {
     "unix": 1798135200,
@@ -155,12 +155,12 @@
       "ticker": "COIN",
       "name": "Coinbase",
       "kind": "stock",
-      "price": 101.72,
+      "price": 98.23,
       "currency": "USD",
-      "d1": 3.55,
-      "w1": 9.53,
-      "m1": -0.62,
-      "ytd": -55.02,
+      "d1": 0.0,
+      "w1": 5.77,
+      "m1": -4.03,
+      "ytd": -56.56,
       "session_date": "2026-12-24"
     },
     {
@@ -168,12 +168,12 @@
       "ticker": "MSTR",
       "name": "MicroStrategy",
       "kind": "stock",
-      "price": 65.9,
+      "price": 61.41,
       "currency": "USD",
-      "d1": 7.31,
-      "w1": 12.07,
-      "m1": -15.02,
-      "ytd": -56.63,
+      "d1": 0.0,
+      "w1": 4.44,
+      "m1": -20.81,
+      "ytd": -59.59,
       "session_date": "2026-12-24"
     },
     {
@@ -181,12 +181,12 @@
       "ticker": "MARA",
       "name": "Marathon Digital",
       "kind": "stock",
-      "price": 4.9,
+      "price": 4.77,
       "currency": "USD",
-      "d1": 2.73,
-      "w1": 4.26,
-      "m1": -9.43,
-      "ytd": -45.43,
+      "d1": 0.0,
+      "w1": 1.49,
+      "m1": -11.83,
+      "ytd": -46.88,
       "session_date": "2026-12-24"
     },
     {
@@ -194,12 +194,12 @@
       "ticker": "RIOT",
       "name": "Riot Platforms",
       "kind": "stock",
-      "price": 17.63,
+      "price": 17.81,
       "currency": "USD",
-      "d1": -1.01,
-      "w1": 0.63,
-      "m1": 7.89,
-      "ytd": 39.15,
+      "d1": 0.0,
+      "w1": 1.66,
+      "m1": 9.0,
+      "ytd": 40.57,
       "session_date": "2026-12-24"
     }
   ]
