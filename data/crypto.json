@@ -1,5 +1,5 @@
 {
-  "updated_at_utc": "2027-01-01T04:54:28Z",
+  "updated_at_utc": "2027-01-01T13:21:57Z",
   "asof_date": "2026-12-31",
   "stand": {
     "unix": 1798750800,
@@ -23,12 +23,12 @@
       "ticker": "BTC-USD",
       "name": "Bitcoin",
       "kind": "coin",
-      "price": 49212.58,
+      "price": 49213.12,
       "currency": "USD",
-      "d1": 2.0,
-      "w1": 4.41,
+      "d1": 2.01,
+      "w1": 4.38,
       "m1": -18.54,
-      "ytd": -43.72,
+      "ytd": null,
       "session_date": "2026-12-31"
     },
     {
@@ -36,12 +36,12 @@
       "ticker": "ETH-USD",
       "name": "Ethereum",
       "kind": "coin",
-      "price": 1585.51,
+      "price": 1585.09,
       "currency": "USD",
-      "d1": 1.88,
-      "w1": 4.24,
-      "m1": -5.86,
-      "ytd": -46.62,
+      "d1": 1.85,
+      "w1": 4.22,
+      "m1": -5.89,
+      "ytd": null,
       "session_date": "2026-12-31"
     },
     {
@@ -49,12 +49,12 @@
       "ticker": "SOL-USD",
       "name": "Solana",
       "kind": "coin",
-      "price": 59.46,
+      "price": 59.44,
       "currency": "USD",
-      "d1": 1.24,
-      "w1": 0.42,
-      "m1": -19.16,
-      "ytd": -52.33,
+      "d1": 1.21,
+      "w1": 0.39,
+      "m1": -19.18,
+      "ytd": null,
       "session_date": "2026-12-31"
     },
     {
@@ -62,12 +62,12 @@
       "ticker": "XRP-USD",
       "name": "XRP",
       "kind": "coin",
-      "price": 0.7392,
+      "price": 0.739,
       "currency": "USD",
-      "d1": -0.05,
-      "w1": -4.26,
-      "m1": -22.99,
-      "ytd": -59.54,
+      "d1": -0.12,
+      "w1": -4.29,
+      "m1": -23.01,
+      "ytd": null,
       "session_date": "2026-12-31"
     },
     {
@@ -79,8 +79,8 @@
       "currency": "USD",
       "d1": 1.1,
       "w1": 1.21,
-      "m1": -19.49,
-      "ytd": -46.6,
+      "m1": -19.5,
+      "ytd": null,
       "session_date": "2026-12-31"
     },
     {
@@ -91,9 +91,9 @@
       "price": 0.0459,
       "currency": "USD",
       "d1": 0.72,
-      "w1": -7.24,
-      "m1": -22.6,
-      "ytd": -61.04,
+      "w1": -7.18,
+      "m1": -22.56,
+      "ytd": null,
       "session_date": "2026-12-31"
     },
     {
@@ -106,7 +106,7 @@
       "d1": 0.98,
       "w1": -2.82,
       "m1": -18.03,
-      "ytd": -62.81,
+      "ytd": null,
       "session_date": "2026-12-31"
     },
     {
@@ -114,12 +114,12 @@
       "ticker": "AVAX-USD",
       "name": "Avalanche",
       "kind": "coin",
-      "price": 5.488,
+      "price": 5.487,
       "currency": "USD",
-      "d1": 0.05,
-      "w1": -4.89,
-      "m1": -17.05,
-      "ytd": -55.1,
+      "d1": 0.04,
+      "w1": -4.9,
+      "m1": -17.06,
+      "ytd": null,
       "session_date": "2026-12-31"
     },
     {
@@ -132,7 +132,7 @@
       "d1": 0.28,
       "w1": -4.01,
       "m1": -18.86,
-      "ytd": -39.11,
+      "ytd": null,
       "session_date": "2026-12-31"
     },
     {
@@ -140,12 +140,12 @@
       "ticker": "TRX-USD",
       "name": "TRON",
       "kind": "coin",
-      "price": 0.28645,
+      "price": 0.286452,
       "currency": "USD",
-      "d1": 0.05,
-      "w1": 0.98,
-      "m1": -1.05,
-      "ytd": 1.13,
+      "d1": 0.06,
+      "w1": 0.99,
+      "m1": -1.06,
+      "ytd": null,
       "session_date": "2026-12-31"
     }
   ],
